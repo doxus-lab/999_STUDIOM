@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha Técnica - Contrato de Arrendamiento José Palomar | DOXUS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --doxus-blue: #262a36;
+            --doxus-yellow: #Ffbc06;
+            --doxus-yellow-hover: #e5a800;
+            --bg-light-gray: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #e9ecef;
+            --text-slate: #5a6275;
+            --text-charcoal: #1e212b;
+            --radius-card: 1.5rem;
+            --radius-sub: 1rem;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light-gray);
+            color: var(--text-charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+            overflow-x: clip;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: var(--bg-light-gray);
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        /* PANTALLA DE ACCESO (LOCK SCREEN) */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background-color: rgba(38, 42, 54, 0.96);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .lock-logo-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #262a36;
+            border-radius: 1rem;
+            padding: 1.1rem 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #lock-screen.unlocked {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .lock-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 440px;
+            padding: 2.75rem 2.25rem;
+            text-align: center;
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rounded {
+            border-radius: 0.5rem;
+        }
+
+        .logo-fallback {
+            background-color: var(--doxus-yellow);
+            color: #000000;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .lock-logo-fallback {
+            width: 56px;
+            height: 56px;
+            font-size: 1.75rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .lock-title {
+            color: var(--doxus-blue);
+            font-weight: 900;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .lock-subtitle {
+            color: var(--text-slate);
+            font-size: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .lock-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-charcoal);
+            text-align: center;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .lock-input:focus {
+            border-color: var(--doxus-yellow);
+            box-shadow: 0 0 0 3px rgba(255, 188, 6, 0.2);
+        }
+
+        .lock-btn {
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            background-color: var(--doxus-yellow);
+            color: var(--doxus-blue);
+            border: none;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lock-btn:hover {
+            background-color: var(--doxus-yellow-hover);
+            transform: translateY(-1px);
+        }
+
+        .lock-error {
+            color: #dc2626;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            min-height: 1.2rem;
+        }
+
+        /* BARRA DE NAVEGACIÓN SUPERIOR */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--doxus-blue);
+            border-bottom: 3px solid var(--doxus-yellow);
+            padding: 0.85rem 1.5rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-logo-img {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-logo-fallback {
+            width: 36px;
+            height: 36px;
+            font-size: 1.2rem;
+        }
+
+        .footer-logos-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .partner-logo-footer {
+            height: 40px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .partner-badge-fallback {
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 0.4rem;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            transition: var(--transition);
+            padding: 0.35rem 0.5rem;
+            border-radius: 0.4rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--doxus-yellow);
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        /* HERO HEADER */
+        .hero-header {
+            background-color: var(--doxus-blue);
+            color: var(--bg-white);
+            padding: 4rem 1.5rem 4.5rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--doxus-yellow);
+            background-color: rgba(255, 188, 6, 0.1);
+            color: var(--doxus-yellow);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--doxus-yellow);
+        }
+
+        .hero-title {
+            font-weight: 900;
+            font-size: clamp(1.85rem, 4vw, 2.85rem);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--bg-white);
+            margin-bottom: 1.25rem;
+            max-width: 920px;
+        }
+
+        .hero-desc {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 1.05rem;
+            max-width: 840px;
+            margin-bottom: 2.25rem;
+            font-weight: 400;
+        }
+
+        .hero-meta-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .meta-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--doxus-yellow);
+            font-weight: 700;
+        }
+
+        .meta-value {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--bg-white);
+        }
+
+        /* CONTENEDOR PRINCIPAL Y TARJETAS DE PRESENTACIÓN */
+        .main-content {
+            max-width: 1200px;
+            margin: -2rem auto 4rem;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card-presentation {
+            background-color: var(--bg-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+            padding: 2.25rem;
+            position: relative;
+            scroll-margin-top: 5.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .title-accent-bar {
+            width: 6px;
+            height: 28px;
+            background-color: var(--doxus-yellow);
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--doxus-blue);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+            opacity: 0.4;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .section-intro {
+            color: var(--text-slate);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+        }
+
+        /* APARTADO 01: HOJA DE RUTA */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 1.25rem;
+        }
+
+        .roadmap-step {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .roadmap-step:hover {
+            border-color: var(--doxus-yellow);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--doxus-blue);
+            color: var(--doxus-yellow);
+            font-weight: 900;
+            font-size: 0.9rem;
+            border-radius: 0.6rem;
+        }
+
+        .step-title {
+            font-weight: 800;
+            font-size: 1.02rem;
+            color: var(--doxus-blue);
+        }
+
+        .step-desc {
+            font-size: 0.88rem;
+            color: var(--text-charcoal);
+        }
+
+        /* APARTADO 02: ACORDEONES Y DESGLOSE MODULAR */
+        .accordion-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.25rem;
+        }
+
+        .btn-toggle-all {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            color: var(--doxus-blue);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.55rem 1rem;
+            border-radius: 0.6rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-toggle-all:hover {
+            border-color: var(--doxus-blue);
+            background-color: var(--bg-white);
+        }
+
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            overflow: hidden;
+            background-color: var(--bg-white);
+        }
+
+        .accordion-header {
+            width: 100%;
+            background-color: var(--bg-light-gray);
+            border: none;
+            padding: 1.15rem 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background-color: #f1f3f5;
+        }
+
+        .accordion-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-id {
+            background-color: var(--doxus-blue);
+            color: var(--doxus-yellow);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.4rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .accordion-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--doxus-blue);
+        }
+
+        .accordion-chevron {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-slate);
+            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .accordion-item.open .accordion-chevron {
+            transform: rotate(180deg);
+            background-color: var(--doxus-yellow);
+            color: var(--doxus-blue);
+            border-color: var(--doxus-yellow);
+        }
+
+        .accordion-body {
+            display: none;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+
+        .subcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+            gap: 1rem;
+        }
+
+        .subcard {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 0.85rem;
+            padding: 1.2rem;
+        }
+
+        .subcard-full {
+            grid-column: 1 / -1;
+            border-left: 4px solid var(--doxus-yellow);
+        }
+
+        .subcard-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-slate);
+            margin-bottom: 0.45rem;
+        }
+
+        .subcard-value {
+            font-size: 0.93rem;
+            color: var(--text-charcoal);
+        }
+
+        .subcard-value strong {
+            color: var(--doxus-blue);
+        }
+
+        .subcard-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            font-size: 0.9rem;
+        }
+
+        .subcard-list li {
+            position: relative;
+            padding-left: 1.1rem;
+        }
+
+        .subcard-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--doxus-yellow);
+        }
+
+        /* APARTADO 03: ESQUEMA FINANCIERO Y TABLA MATRICIAL */
+        .financial-banner {
+            background-color: var(--doxus-yellow);
+            color: var(--doxus-blue);
+            border-radius: var(--radius-sub);
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .fin-metric {
+            background-color: rgba(255, 255, 255, 0.35);
+            padding: 1.1rem 1.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(38, 42, 54, 0.12);
+        }
+
+        .fin-metric-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            opacity: 0.85;
+            margin-bottom: 0.3rem;
+        }
+
+        .fin-metric-amount {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .fin-metric-sub {
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+            opacity: 0.9;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 720px;
+        }
+
+        .matrix-table thead th {
+            background-color: var(--bg-light-gray);
+            color: var(--doxus-blue);
+            font-weight: 800;
+            text-align: left;
+            padding: 1rem 1.1rem;
+            border-bottom: 2px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+        }
+
+        .matrix-table thead th:last-child {
+            border-right: none;
+        }
+
+        .matrix-table tbody td {
+            padding: 0.95rem 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .matrix-table tbody td:last-child {
+            border-right: none;
+        }
+
+        .matrix-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .matrix-table .sticky-col {
+            position: sticky;
+            left: 0;
+            background-color: var(--bg-white);
+            font-weight: 700;
+            color: var(--doxus-blue);
+            z-index: 2;
+            box-shadow: 2px 0 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .matrix-table thead .sticky-col {
+            background-color: var(--bg-light-gray);
+            z-index: 3;
+        }
+
+        .row-highlight td {
+            background-color: rgba(255, 188, 6, 0.14);
+            font-weight: 800;
+            color: var(--doxus-blue);
+        }
+
+        .row-highlight .sticky-col {
+            background-color: #fff6db;
+        }
+
+        .cell-best {
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        .cell-warn {
+            color: #b45309;
+            font-weight: 600;
+        }
+
+        .table-footnote {
+            margin-top: 0.85rem;
+            font-size: 0.8rem;
+            color: var(--text-slate);
+        }
+
+        /* APARTADO 04: DIAGNÓSTICO, TIEMPOS Y ANÁLISIS RADIAL */
+        .diag-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -1.75rem;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--doxus-yellow);
+            border: 3px solid var(--doxus-blue);
+        }
+
+        .timeline-date {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-slate);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-title {
+            font-weight: 800;
+            font-size: 0.98rem;
+            color: var(--doxus-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.87rem;
+            color: var(--text-charcoal);
+        }
+
+        .critical-note {
+            margin-top: 1.75rem;
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--doxus-yellow);
+            border-radius: 0.85rem;
+            padding: 1.25rem;
+        }
+
+        .critical-note-title {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--doxus-blue);
+            margin-bottom: 0.45rem;
+        }
+
+        .critical-note-text {
+            font-size: 0.88rem;
+            color: var(--text-charcoal);
+        }
+
+        .radar-box {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .radar-title {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--doxus-blue);
+            margin-bottom: 0.35rem;
+        }
+
+        .radar-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-slate);
+            margin-bottom: 1rem;
+        }
+
+        .radar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--doxus-blue);
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .radar-svg-wrap {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .radar-svg-wrap svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Diagramas radiales por cotización */
+        .chart-mob {
+            display: none;
+        }
+
+        .rubro-list {
+            list-style: none;
+            text-align: left;
+            margin: 0.75rem 0 0;
+            padding: 0 0.75rem 0.5rem;
+        }
+
+        .rubro-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 0;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-slate);
+        }
+
+        .rubro-list li strong {
+            margin-left: auto;
+            color: var(--doxus-blue);
+            text-align: right;
+        }
+
+        .rubro-n {
+            flex: 0 0 auto;
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 50%;
+            background-color: var(--doxus-blue);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rubro-list-merge {
+            padding: 0;
+        }
+
+        .rubro-list-merge li {
+            display: block;
+        }
+
+        .rubro-head {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+            margin-bottom: 0.4rem;
+        }
+
+        .rubro-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.9rem;
+            padding-left: 2rem;
+        }
+
+        .rubro-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.85rem;
+            color: var(--c);
+            font-weight: 600;
+        }
+
+        .rubro-chip i {
+            width: 0.6rem;
+            height: 0.6rem;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        @media (max-width: 640px) {
+            .chart-desk {
+                display: none;
+            }
+            .chart-mob {
+                display: block;
+            }
+            .radar-box {
+                padding: 1.1rem;
+            }
+            .radar-svg-wrap.chart-mob {
+                max-width: 340px;
+            }
+        }
+        .radar-note {
+            font-size: 0.75rem;
+            color: var(--text-slate);
+            margin-top: 0.5rem;
+        }
+
+        .trait-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: 1.25rem;
+            margin-top: 1.75rem;
+        }
+
+        .trait-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            overflow: hidden;
+        }
+
+        .trait-card-head {
+            padding: 1.1rem 1.25rem 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .trait-card-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--doxus-blue);
+        }
+
+        .trait-card-score {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-slate);
+        }
+
+        .trait-card-sub {
+            font-size: 0.8rem;
+            color: var(--text-slate);
+            margin-top: 0.2rem;
+        }
+
+        .trait-card-body {
+            padding: 0.75rem 0.25rem 0.5rem;
+        }
+
+        .trait-card-body svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ESTRUCTURA POR FICHAS */
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 1.25rem;
+        }
+
+        .quote-tile {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 1.25rem 1.35rem;
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-top: 5px solid var(--bank);
+            border-radius: var(--radius-sub);
+            text-decoration: none;
+            color: var(--text-charcoal);
+            transition: var(--transition);
+        }
+
+        .quote-tile:hover {
+            border-color: var(--doxus-yellow);
+            transform: translateY(-2px);
+        }
+
+        .quote-date {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-slate);
+        }
+
+        .quote-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+            line-height: 1.2;
+        }
+
+        .quote-full {
+            font-size: 0.85rem;
+            color: var(--text-slate);
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.45rem;
+        }
+
+        .quote-row strong {
+            color: var(--doxus-blue);
+            text-align: right;
+        }
+
+        .quote-link {
+            margin-top: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+        }
+
+        .ficha {
+            border-top: 6px solid var(--bank);
+        }
+
+        .ficha-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+            gap: 2rem;
+            align-items: start;
+            margin-bottom: 2rem;
+        }
+
+        .ficha-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+            line-height: 1.3;
+            margin: 0.85rem 0 0.6rem;
+        }
+
+        .ficha-intro {
+            font-size: 0.95rem;
+            color: var(--text-slate);
+            margin-bottom: 1.25rem;
+        }
+
+        .ficha-facts {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            overflow: hidden;
+        }
+
+        .ficha-fact {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .ficha-fact + .ficha-fact {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .ficha-fact-label {
+            color: var(--text-slate);
+        }
+
+        .ficha-fact-value {
+            font-weight: 800;
+            color: var(--doxus-blue);
+            text-align: right;
+        }
+
+        .ficha-fact:last-child {
+            background-color: var(--bg-light-gray);
+        }
+
+        .ficha-radar {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            padding: 1.25rem 1rem 0.75rem;
+            text-align: center;
+        }
+
+        .ficha-radar svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .ficha-radar-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--doxus-blue);
+        }
+
+        .ficha-radar-sub {
+            font-size: 0.78rem;
+            color: var(--text-slate);
+            margin: 0.25rem 0 0.5rem;
+        }
+
+        .ficha-detail-label,
+        .sub-heading {
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--doxus-blue);
+            margin-bottom: 1rem;
+        }
+
+        .sub-heading {
+            margin-top: 2.25rem;
+        }
+
+        .verdict {
+            background-color: var(--doxus-blue);
+            color: #ffffff;
+            border-radius: var(--radius-sub);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            border-left: 6px solid var(--doxus-yellow);
+        }
+
+        .verdict-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--doxus-yellow);
+        }
+
+        .verdict-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin: 0.35rem 0 0.6rem;
+        }
+
+        .verdict-text {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .verdict-text strong {
+            color: #ffffff;
+        }
+
+        .verdict-caveat {
+            margin-top: 1.25rem;
+        }
+
+        .ficha .subcards-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+        }
+
+        @media (max-width: 1100px) {
+            .nav-container {
+                gap: 0.75rem;
+            }
+            .nav-links {
+                flex: 1 1 auto;
+                min-width: 0;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                justify-content: flex-start;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+            .nav-links a {
+                white-space: nowrap;
+                flex: 0 0 auto;
+            }
+        }
+
+        section[id] {
+            scroll-margin-top: 90px;
+        }
+
+        /* APARTADO 05: INVENTARIO DE DOCUMENTOS */
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 680px;
+        }
+
+        .doc-table thead th {
+            background-color: var(--bg-light-gray);
+            color: var(--doxus-blue);
+            font-weight: 800;
+            text-align: left;
+            padding: 0.95rem 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .doc-table tbody td {
+            padding: 0.95rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .doc-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .doc-id {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            background-color: var(--doxus-blue);
+            color: var(--doxus-yellow);
+            padding: 0.2rem 0.55rem;
+            border-radius: 0.35rem;
+            white-space: nowrap;
+        }
+
+        .status-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            background-color: rgba(255, 188, 6, 0.2);
+            color: var(--doxus-blue);
+            white-space: nowrap;
+        }
+
+        /* PIE DE PÁGINA INSTITUCIONAL */
+        .site-footer {
+            background-color: var(--doxus-blue);
+            color: var(--bg-white);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo-img {
+            height: 44px;
+            width: auto;
+            display: block;
+        }
+
+        .footer-logo-fallback {
+            width: 44px;
+            height: 44px;
+            font-size: 1.45rem;
+        }
+
+        .footer-texts {
+            max-width: 720px;
+            text-align: right;
+            margin-left: auto;
+        }
+
+        .footer-signature {
+            font-weight: 800;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--doxus-yellow);
+            margin-bottom: 0.45rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.85rem;
+        }
+
+        .footer-disclaimer {
+            font-size: 0.72rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 768px) {
+            .card-presentation {
+                padding: 1.5rem;
+            }
+            .footer-texts {
+                text-align: left;
+                margin-left: 0;
+            }
+            .nav-container {
+                gap: 0.75rem;
+            }
+            .nav-links {
+                gap: 0.65rem;
+                flex: 1 1 auto;
+                min-width: 0;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                justify-content: flex-start;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+            .nav-links a {
+                white-space: nowrap;
+                flex: 0 0 auto;
+            }
+            .nav-links a {
+                font-size: 0.72rem;
+                padding: 0.25rem 0.4rem;
+            }
+        }
+    </style>
+    <style>
+        /* Ajustes propios de esta ficha */
+        .pill-good { background-color: #dcfce7; color: #166534; }
+        .pill-bad  { background-color: #fee2e2; color: #991b1b; }
+        .pill-mid  { background-color: rgba(255, 188, 6, 0.25); color: #7a5800; }
+        .pill-new  { background-color: #e0e7ff; color: #3730a3; }
+        .pill-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+        .two-col .subcards-grid { margin: 0; }
+        .matrix-table.clauses { min-width: 860px; }
+        .step-danger { border-color: #fecaca; }
+        .step-danger .step-number { color: #b91c1c; }
+        .proposal { background: #fffbea; border-left: 3px solid #Ffbc06; padding: 0.55rem 0.7rem; border-radius: 0.4rem; color: #262a36; }
+        .proposal b { display:block; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: #7a5800; margin-bottom: 0.2rem; }
+        .matrix-table.risks { min-width: 980px; }
+        /* Apartados desplegables (acordeón) */
+        .sec-toggle { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+        .sec-toggle:focus-visible { outline: 3px solid rgba(255,188,6,0.5); outline-offset: 6px; border-radius: 0.5rem; }
+        .sec-right { display: inline-flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+        .sec-acc .card-header { margin-bottom: 0; }
+        .sec-acc.open .card-header { margin-bottom: 1.5rem; }
+        .sec-body { display: none; }
+        .sec-acc.open .sec-body { display: block; }
+        .sec-acc.open .sec-chevron { transform: rotate(180deg); background-color: var(--doxus-yellow); color: var(--doxus-blue); border-color: var(--doxus-yellow); }
+        .sec-controls { display: flex; justify-content: flex-end; margin-bottom: -1rem; }
+        .subcards-grid.grid-2 { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 900px) { .subcards-grid.grid-2 { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE ACCESO -->
+    <div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+        <div class="lock-card">
+            <div class="logo-wrapper lock-logo-card">
+                <img src="logo.png" alt="DOXUS" style="height:56px; width:auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="rounded logo-fallback lock-logo-fallback" style="display:none;">D</div>
+            </div>
+            <h1 id="lock-title" class="lock-title">FICHA TÉCNICA DE CONTRATO</h1>
+            <p class="lock-subtitle">Ingrese la clave proporcionada para visualizar el documento técnico.</p>
+            <form id="lock-form" class="lock-input-group" autocomplete="off">
+                <input type="password" id="lock-password" class="lock-input" placeholder="CLAVE DE ACCESO" aria-label="Clave de acceso" required>
+                <button type="submit" class="lock-btn">Acceder a la Ficha</button>
+            </form>
+            <div id="lock-error" class="lock-error" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <header class="sticky-nav">
+        <div class="nav-container">
+            <a href="#" class="logo-wrapper" aria-label="Inicio DOXUS">
+                <img src="logo.png" alt="DOXUS" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="rounded logo-fallback nav-logo-fallback" style="display:none;">D</div>
+            </a>
+            <nav class="nav-links" aria-label="Navegación de apartados">
+                <a href="#apartado-01">01. Contrato</a>
+                <a href="#apartado-02">02. Obligaciones</a>
+                <a href="#apartado-03">03. Pagos</a>
+                <a href="#apartado-04">04. Riesgos</a>
+                <a href="#apartado-05">05. Ejecución</a>
+                <a href="#apartado-06">06. Conclusiones</a>
+                <a href="#apartado-07">07. Documentos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ENCABEZADO -->
+    <section class="hero-header">
+        <div class="hero-container">
+            <div class="hero-pill">
+                <span class="hero-pill-dot"></span>
+                <span>FICHA TÉCNICA · ARRENDAMIENTO COMERCIAL</span>
+            </div>
+            <h1 class="hero-title">Contrato de Arrendamiento · Estudio Fitness</h1>
+            <p class="hero-desc">
+                Revisión del convenio de arrendamiento con mediación del local en José Palomar 4-1, Fábrica de Atemajac, desde la posición de la arrendataria, con propuesta de ajustes antes de firmar.
+            </p>
+            <div class="hero-meta-strip">
+                <div class="meta-item">
+                    <span class="meta-label">Emisión</span>
+                    <span class="meta-value">2 dic 2026</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Referencia</span>
+                    <span class="meta-value">A72774 · Convenio de mediación</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Estatus</span>
+                    <span class="meta-value">Pendiente de firma</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="sec-controls"><button type="button" id="toggle-all-btn" class="btn-toggle-all">Expandir todos los apartados</button></div>
+
+        <!-- APARTADO 01 -->
+        <section id="apartado-01" class="card-presentation sec-acc open">
+            <div class="card-header sec-toggle" role="button" tabindex="0" aria-expanded="true" aria-controls="body-01">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Resumen del Contrato</h2>
+                </div>
+                <span class="sec-right"><span class="section-tag">APARTADO 01</span><span class="accordion-chevron sec-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </div>
+            <div class="sec-body" id="body-01">
+            <p class="section-intro">
+                Contrato de arrendamiento contenido en un convenio final de mediación ante el centro privado Morada Uno México, S.A.P.I. de C.V., fechado el 2 de diciembre de 2026 en Guadalajara, Jalisco. Las partes piden que el Instituto de Justicia Alternativa (IJA) lo eleve a <strong>sentencia ejecutoriada</strong>.
+            </p>
+            <div class="two-col">
+                <div class="ficha-facts">
+                    <div class="ficha-fact"><span class="ficha-fact-label">Arrendador</span><span class="ficha-fact-value">Baudelio Alvizo Campos</span></div>
+                    <div class="ficha-fact"><span class="ficha-fact-label">Arrendataria</span><span class="ficha-fact-value">Marilú Esther Macías Navarro</span></div>
+                    <div class="ficha-fact"><span class="ficha-fact-label">Fiadora</span><span class="ficha-fact-value">María del Rosario Hernández Ruvalcaba</span></div>
+                    <div class="ficha-fact"><span class="ficha-fact-label">Entrega del local</span><span class="ficha-fact-value">3 dic 2026</span></div>
+                    <div class="ficha-fact"><span class="ficha-fact-label">Vigencia</span><span class="ficha-fact-value">24 meses forzosos desde el 3 dic 2026</span></div>
+                </div>
+                <div class="subcards-grid">
+                    <div class="subcard subcard-full">
+                        <div class="subcard-label">Inmueble</div>
+                        <div class="subcard-value"><strong>José Palomar 4-1 / Corregidora 1, anexos de la Fábrica de Atemajac, Guadalajara.</strong> Uso «Comercial» declarado, pero el dato del uso de suelo quedó en blanco.</div>
+                    </div>
+                    <div class="subcard subcard-full">
+                        <div class="subcard-label">Destino</div>
+                        <div class="subcard-value"><strong>Estudio de clases fitness:</strong> yoga, barre, pilates y mat pilates, de manera enunciativa más no limitativa. Otro uso requiere autorización del arrendador.</div>
+                    </div>
+                    <div class="subcard subcard-full">
+                        <div class="subcard-label">Garantía de la fiadora</div>
+                        <div class="subcard-value">Fianza <strong>solidaria</strong> respaldada con un inmueble de su propiedad en Guadalajara, con renuncia a los beneficios de orden y excusión.</div>
+                    </div>
+                </div>
+            </div>
+                    </div>
+        </section>
+
+        <!-- APARTADO 02 -->
+        <section id="apartado-02" class="card-presentation sec-acc">
+            <div class="card-header sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-02">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Obligaciones de Cada Parte</h2>
+                </div>
+                <span class="sec-right"><span class="section-tag">APARTADO 02</span><span class="accordion-chevron sec-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </div>
+            <div class="sec-body" id="body-02">
+            <p class="section-intro">
+                Lo que asume cada quien según el clausulado.
+            </p>
+            <div class="subcards-grid grid-2">
+                <div class="subcard">
+                    <div class="subcard-label">Arrendataria</div>
+                    <ul class="subcard-list">
+                        <li><strong>Renta</strong> por mes adelantado, a más tardar el día 7 (cláusulas Tercera y Quinta).</li>
+                        <li><strong>Licencias y permisos</strong> del giro a su cargo; si no los obtiene, la renta sigue corriendo (Décima Sexta).</li>
+                        <li><strong>Servicios</strong> de agua, luz, internet y gas, sin cambiar los recibos de nombre (Décima Segunda).</li>
+                        <li><strong>Reparaciones menores</strong> por desgaste, con aviso previo (Novena).</li>
+                        <li><strong>Reglamento, horarios y ruido</strong> del inmueble y de la autoridad (Décima Quinta y Décima Octava).</li>
+                        <li>Sin obras ni anuncios exteriores sin permiso por escrito.</li>
+                    </ul>
+                </div>
+                <div class="subcard">
+                    <div class="subcard-label">Arrendador</div>
+                    <ul class="subcard-list">
+                        <li><strong>Entregar el local</strong> el 3 de diciembre de 2026 (Primera).</li>
+                        <li><strong>Reparaciones mayores</strong> por deficiencias estructurales (Novena).</li>
+                        <li><strong>Entregar la documentación</strong> que tenga para tramitar licencias (Décima Sexta).</li>
+                        <li><strong>Devolver el depósito</strong> dentro de 30 días naturales tras la desocupación (Décima).</li>
+                        <li>Responder por multas de origen del inmueble, previas a la entrada de la arrendataria (Décima Séptima).</li>
+                    </ul>
+                </div>
+                <div class="subcard subcard-full">
+                    <div class="subcard-label">Fiadora</div>
+                    <div class="subcard-value">Responde de forma <strong>solidaria, incondicional e irrevocable</strong> por todas las obligaciones; no puede gravar ni vender el inmueble que dio en garantía mientras dure el contrato, y su responsabilidad sigue hasta que el arrendador reciba el local y quede pagado (Décima Cuarta).</div>
+                </div>
+            </div>
+                    </div>
+        </section>
+
+        <!-- APARTADO 03 -->
+        <section id="apartado-03" class="card-presentation sec-acc">
+            <div class="card-header sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-03">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Pagos, Plazos y Penalizaciones</h2>
+                </div>
+                <span class="sec-right"><span class="section-tag">APARTADO 03</span><span class="accordion-chevron sec-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </div>
+            <div class="sec-body" id="body-03">
+            <p class="section-intro">
+                Montos en pesos mexicanos (MXN), tal como aparecen en el contrato.
+            </p>
+            <div class="financial-banner">
+                <div class="fin-metric">
+                    <div class="fin-metric-label">Renta mensual</div>
+                    <div class="fin-metric-amount">$17,700.00</div>
+                    <div class="fin-metric-sub">Primer pago a más tardar el 10 dic 2026; después, día 7 de cada mes</div>
+                </div>
+                <div class="fin-metric">
+                    <div class="fin-metric-label">Depósito en garantía</div>
+                    <div class="fin-metric-amount">$35,400.00</div>
+                    <div class="fin-metric-sub">2 meses de renta, a la firma · no se aplica a la última renta</div>
+                </div>
+                <div class="fin-metric">
+                    <div class="fin-metric-label">Pena convencional</div>
+                    <div class="fin-metric-amount">$17,700.00</div>
+                    <div class="fin-metric-sub">Por cualquier incumplimiento o terminación anticipada · aplica a ambas partes</div>
+                </div>
+            </div>
+            <div class="subcards-grid">
+                <div class="subcard">
+                    <div class="subcard-label">Plazos</div>
+                    <ul class="subcard-list">
+                        <li><strong>Periodo de gracia:</strong> 7 días naturales solo para la primera renta, sin intereses.</li>
+                        <li><strong>Vigencia:</strong> 24 meses forzosos para ambas partes desde el 3 de diciembre de 2026.</li>
+                        <li><strong>Prórroga:</strong> hasta 12 meses, pidiéndola por escrito 60 días antes; el arrendador decide y su silencio en 15 días equivale a rechazo.</li>
+                        <li><strong>Ajuste:</strong> +9% «en caso de prórroga o renovación» (Séptima).</li>
+                        <li><strong>Mes completo:</strong> la renta se paga entera aunque no se ocupe todo el mes.</li>
+                    </ul>
+                </div>
+                <div class="subcard">
+                    <div class="subcard-label">Intereses y rescisión</div>
+                    <ul class="subcard-list">
+                        <li><strong>Moratorio:</strong> 9.0% anual sobre lo adeudado, desde el día siguiente al vencimiento. Los pagos se aplican primero a intereses.</li>
+                        <li><strong>Cuarta:</strong> rescisión por adeudo de más de dos meses consecutivos.</li>
+                        <li><strong>Décima Primera, inciso C:</strong> rescisión por adeudo de «una o más mensualidades». Contradice a la Cuarta.</li>
+                        <li><strong>Décima Primera, inciso A:</strong> rescisión inmediata por incumplir cualquier obligación, sin declaración judicial.</li>
+                    </ul>
+                </div>
+            </div>
+                    </div>
+        </section>
+
+        <!-- APARTADO 04 -->
+        <section id="apartado-04" class="card-presentation sec-acc">
+            <div class="card-header sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-04">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Riesgos y Cláusulas a Negociar</h2>
+                </div>
+                <span class="sec-right"><span class="section-tag">APARTADO 04</span><span class="accordion-chevron sec-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </div>
+            <div class="sec-body" id="body-04">
+            <p class="section-intro">
+                Cada riesgo con la propuesta de redacción de DOXUS. Desliza la tabla a la derecha en celular.
+            </p>
+            <div class="pill-legend">
+                <span class="status-pill pill-bad">Riesgo alto</span>
+                <span class="status-pill pill-mid">Riesgo medio</span>
+                <span class="status-pill pill-new">Aclarar</span>
+            </div>
+            <div class="table-responsive">
+                <table class="matrix-table risks">
+                    <thead>
+                        <tr>
+                            <th class="sticky-col">Cláusula</th>
+                            <th>Riesgo</th>
+                            <th>Qué dice hoy</th>
+                            <th>Propuesta DOXUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-highlight">
+                            <td class="sticky-col">Convenio, Tercera · numeral 4</td>
+                            <td><span class="status-pill pill-bad">Riesgo alto</span></td>
+                            <td>Procede el lanzamiento inmediato «por el solo hecho» de cualquier incumplimiento, aunque el adeudo se pague en la diligencia.</td>
+                            <td><div class="proposal"><b>Propuesta</b>El lanzamiento procederá solo cuando se actualice una causal de rescisión de la Décima Primera y el adeudo no se cubra en el plazo de 5 días hábiles o en la diligencia.</div></td>
+                        </tr>
+                        <tr class="row-highlight">
+                            <td class="sticky-col">Décima Primera · incisos A y C</td>
+                            <td><span class="status-pill pill-bad">Riesgo alto</span></td>
+                            <td>Rescisión inmediata por cualquier incumplimiento (A) o por una sola renta pendiente (C). Anula lo ganado en la Cuarta.</td>
+                            <td><div class="proposal"><b>Propuesta</b>C: «El incumplimiento en el pago de más de dos mensualidades consecutivas». A: «Incumplimiento grave no subsanado dentro de los 15 días naturales siguientes a su notificación por escrito».</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Décima Tercera · Pena convencional</td>
+                            <td><span class="status-pill pill-mid">Riesgo medio</span></td>
+                            <td>$17,700.00 por cualquier incumplimiento o terminación anticipada. No dice si pagarla libera de las rentas restantes del plazo forzoso.</td>
+                            <td><div class="proposal"><b>Propuesta</b>Precisar que, con aviso de 60 días y pago de la pena, la arrendataria puede terminar sin deber las rentas restantes, y que la pena no se suma a la rescisión por el mismo hecho.</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Declaración I.4 · Uso de suelo</td>
+                            <td><span class="status-pill pill-bad">Riesgo alto</span></td>
+                            <td>«Cuenta con uso de suelo:» quedó en blanco.</td>
+                            <td><div class="proposal"><b>Propuesta</b>Anotar el número de dictamen y anexar copia. Si la licencia se niega por causas del inmueble, la arrendataria puede rescindir sin pena y recuperar el depósito (Décima Sexta).</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Declaración III.2 · Domicilio de la fiadora</td>
+                            <td><span class="status-pill pill-mid">Riesgo medio</span></td>
+                            <td>Señala el propio local; no tiene correo electrónico.</td>
+                            <td><div class="proposal"><b>Propuesta</b>Domicilio particular de la fiadora y un correo para notificaciones.</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Séptima · Ajuste de renta</td>
+                            <td><span class="status-pill pill-new">Aclarar</span></td>
+                            <td>Ajuste cada 12 meses desde la celebración, +9% «en caso de prórroga o renovación».</td>
+                            <td><div class="proposal"><b>Propuesta</b>«La Renta permanecerá fija durante el Plazo Forzoso; el incremento del 9% aplicará únicamente a la Prórroga».</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Décima Quinta · Reglamento</td>
+                            <td><span class="status-pill pill-mid">Riesgo medio</span></td>
+                            <td>La arrendataria declara conocer un reglamento y disposiciones que fije el arrendador; no está anexo.</td>
+                            <td><div class="proposal"><b>Propuesta</b>Anexar el reglamento vigente y que cambios posteriores no restrinjan el horario o el giro pactado.</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Décima Novena · Responsabilidad civil</td>
+                            <td><span class="status-pill pill-bad">Riesgo alto</span></td>
+                            <td>El arrendador no responde por lesiones o daños por explosiones, electricidad, fugas o sismos, por cualquier causa.</td>
+                            <td><div class="proposal"><b>Propuesta</b>Excluir de la exención los daños por vicios estructurales o falta de reparaciones mayores a cargo del arrendador. Contratar seguro de responsabilidad civil para alumnos.</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Vigésima Tercera · Extinción de dominio</td>
+                            <td><span class="status-pill pill-mid">Riesgo medio</span></td>
+                            <td>Obliga a evitar ilícitos también en «zonas aledañas» y a seguir pagando renta y gastos aun después de desocupar.</td>
+                            <td><div class="proposal"><b>Propuesta</b>Eliminar «zonas aledañas» y limitar la obligación a hechos dentro del local atribuibles a la arrendataria o a sus usuarios.</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Décima Sexta · Licencias</td>
+                            <td><span class="status-pill pill-mid">Riesgo medio</span></td>
+                            <td>La falta de licencia no suspende la renta ni permite rescindir.</td>
+                            <td><div class="proposal"><b>Propuesta</b>Ligarla al punto del uso de suelo: excepción cuando la negativa derive del inmueble o de su documentación.</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Vigésima Sexta · Mascotas</td>
+                            <td><span class="status-pill pill-new">Aclarar</span></td>
+                            <td>Prohíbe mascotas en el inmueble, como causal de rescisión.</td>
+                            <td><div class="proposal"><b>Propuesta</b>Solo si se planean clases con mascotas: permitir eventos con autorización previa por escrito.</div></td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Segunda · Texto duplicado</td>
+                            <td><span class="status-pill pill-new">Aclarar</span></td>
+                            <td>El párrafo de responsabilidad e inventario fotográfico aparece dos veces.</td>
+                            <td><div class="proposal"><b>Propuesta</b>Eliminar el párrafo repetido.</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="sub-heading">Mejoras que ya trae esta versión</h3>
+            <div class="subcards-grid">
+                <div class="subcard">
+                    <div class="subcard-label">Económicas</div>
+                    <ul class="subcard-list">
+                        <li>Moratorio de 9.0% anual (antes 3.5% mensual).</li>
+                        <li>Sin incrementos por cuota de mantenimiento.</li>
+                        <li>Periodo de gracia en la primera renta.</li>
+                    </ul>
+                </div>
+                <div class="subcard">
+                    <div class="subcard-label">Operativas</div>
+                    <ul class="subcard-list">
+                        <li>Mobiliario retirable recuperable al salir (Novena).</li>
+                        <li>Clausura imputable al arrendador pausa las obligaciones (Décima Sexta).</li>
+                        <li>Sin multas por omisiones previas del arrendador (Décima Séptima).</li>
+                        <li>Subarrendar o ceder con autorización (Octava).</li>
+                    </ul>
+                </div>
+            </div>
+                    </div>
+        </section>
+
+        <!-- APARTADO 05 -->
+        <section id="apartado-05" class="card-presentation sec-acc">
+            <div class="card-header sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-05">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Ejecución Forzosa ante el IJA</h2>
+                </div>
+                <span class="sec-right"><span class="section-tag">APARTADO 05</span><span class="accordion-chevron sec-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </div>
+            <div class="sec-body" id="body-05">
+            <p class="section-intro">
+                Reglas de ejecución pactadas en las cláusulas Segunda y Tercera del convenio.
+            </p>
+            <div class="roadmap-grid">
+                <article class="roadmap-step">
+                    <span class="step-number">01</span>
+                    <h3 class="step-title">Demanda directa</h3>
+                    <p class="step-desc">Ante un juez civil de Zapopan o del domicilio del inmueble, a elección de quien promueve.</p>
+                </article>
+                <article class="roadmap-step">
+                    <span class="step-number">02</span>
+                    <h3 class="step-title">5 días hábiles</h3>
+                    <p class="step-desc">Plazo improrrogable para cumplir o acreditar con documentos que se está al corriente.</p>
+                </article>
+                <article class="roadmap-step">
+                    <span class="step-number">03</span>
+                    <h3 class="step-title">Requerimiento y embargo</h3>
+                    <p class="step-desc">Si no se paga todo en la diligencia, se embargan bienes para remate.</p>
+                </article>
+                <article class="roadmap-step step-danger">
+                    <span class="step-number">04</span>
+                    <h3 class="step-title">Lanzamiento</h3>
+                    <p class="step-desc">Con cerrajero y fuerza pública; los muebles no embargados se sacan a costa de la arrendataria.</p>
+                </article>
+            </div>
+            <div class="critical-note" style="margin-top:1.5rem;">
+                <div class="critical-note-title">Nota de análisis técnico crítico</div>
+                <p class="critical-note-text">
+                    Tal como está redactado, <strong>el lanzamiento procede aunque el adeudo se pague en la diligencia</strong>, y la Décima Primera permite rescindir por cualquier incumplimiento. Juntos, dejan sin efecto práctico la regla de «más de dos meses» de la Cuarta. Por eso este es el primer punto a corregir.
+                </p>
+            </div>
+                    </div>
+        </section>
+
+        <!-- APARTADO 06 -->
+        <section id="apartado-06" class="card-presentation conclusiones sec-acc">
+            <div class="card-header sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-06">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Conclusiones y Siguientes Pasos</h2>
+                </div>
+                <span class="sec-right"><span class="section-tag">APARTADO 06</span><span class="accordion-chevron sec-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </div>
+            <div class="sec-body" id="body-06">
+            <div class="verdict">
+                <div class="verdict-label">Recomendación</div>
+                <div class="verdict-title">No ratificar sin ajustar la ejecución y la rescisión</div>
+                <p class="verdict-text">Las condiciones económicas son razonables y esta versión ya trae mejoras. El riesgo real está en que <strong>un solo incumplimiento, aun pagado, permite el lanzamiento sin juicio</strong>. Con los ajustes del Apartado 04, el contrato queda equilibrado para operar el estudio.</p>
+            </div>
+            <div class="critical-note verdict-caveat">
+                <div class="critical-note-title">Antes de decidir</div>
+                <p class="critical-note-text">El convenio está fechado el 2 de diciembre y la entrega es el 3. Si no hay tiempo para renegociar todo, priorizar los puntos 01 y 02 de la hoja de ruta.</p>
+            </div>
+            <h3 class="sub-heading">Hoja de ruta antes de la firma</h3>
+            <div class="roadmap-grid">
+                <article class="roadmap-step">
+                    <span class="step-number">01</span>
+                    <h3 class="step-title">Ejecución y rescisión</h3>
+                    <p class="step-desc">Corregir el numeral 4 de la Tercera del convenio y los incisos A y C de la Décima Primera.</p>
+                </article>
+                <article class="roadmap-step">
+                    <span class="step-number">02</span>
+                    <h3 class="step-title">Uso de suelo</h3>
+                    <p class="step-desc">Llenar la Declaración I.4 y anexar el dictamen; sin él, la licencia del estudio queda en riesgo.</p>
+                </article>
+                <article class="roadmap-step">
+                    <span class="step-number">03</span>
+                    <h3 class="step-title">Salida y renta</h3>
+                    <p class="step-desc">Precisar el alcance de la pena por terminación anticipada y fijar la renta durante los 24 meses.</p>
+                </article>
+                <article class="roadmap-step">
+                    <span class="step-number">04</span>
+                    <h3 class="step-title">Fiadora y seguro</h3>
+                    <p class="step-desc">Domicilio particular de la fiadora y seguro de responsabilidad civil para el estudio.</p>
+                </article>
+            </div>
+                    </div>
+        </section>
+
+        <!-- APARTADO 07 -->
+        <section id="apartado-07" class="card-presentation sec-acc">
+            <div class="card-header sec-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="body-07">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Documentos Analizados</h2>
+                </div>
+                <span class="sec-right"><span class="section-tag">APARTADO 07</span><span class="accordion-chevron sec-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </div>
+            <div class="sec-body" id="body-07">
+            <div class="table-responsive">
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Documento</th>
+                            <th>Estatus</th>
+                            <th>Observaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="doc-id">DOC-01</span></td>
+                            <td><strong>A72774 contrato_arrendamiento_1.docx</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Convenio final de mediación · 2 dic 2026</span></td>
+                            <td><span class="status-pill">Revisado</span></td>
+                            <td>Contrato de 26 cláusulas más 6 cláusulas del convenio de mediación. Número de expediente aún en blanco.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-02</span></td>
+                            <td><strong>Comparativo con la versión anterior</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Resumen de cambios proporcionado</span></td>
+                            <td><span class="status-pill">Referencia</span></td>
+                            <td>Base para identificar las mejoras de esta versión.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-03</span></td>
+                            <td><strong>Dictamen de uso de suelo</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Para la Declaración I.4</span></td>
+                            <td><span class="status-pill">Faltante</span></td>
+                            <td>Necesario para la licencia de funcionamiento.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-04</span></td>
+                            <td><strong>Reglamento del inmueble</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Citado en la Décima Quinta</span></td>
+                            <td><span class="status-pill">Faltante</span></td>
+                            <td>La arrendataria declara conocerlo, pero no viene anexo.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-05</span></td>
+                            <td><strong>Anexos de identidad y propiedad</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Identificaciones, boleta registral y certificado de gravámenes</span></td>
+                            <td><span class="status-pill">Citados</span></td>
+                            <td>Mencionados en las declaraciones; no se recibieron copias.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+                    </div>
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logos-stack">
+                <div class="logo-wrapper">
+                    <img src="logo.png" alt="DOXUS" class="footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="rounded logo-fallback footer-logo-fallback" style="display:none;">D</div>
+                </div>
+            </div>
+            <div class="footer-texts">
+                <div class="footer-signature">MAXIMILIANO ARÉCHIGA-MORALES</div>
+                <div class="footer-copyright">© 2026 DOXUS - TODOS LOS DERECHOS RESERVADOS</div>
+                <p class="footer-disclaimer">
+                    LA INFORMACIÓN PRESENTADA AQUÍ ES UN RESUMEN GENERAL DE LA OPERACIÓN QUE FUE REFERIDA PARA SU REVISIÓN. SE RECOMIENDA CONSULTAR CADA CONTRATO RELACIONADO Y COMENTAR CON EL PROFESIONISTA DE SU CONFIANZA EL ALCANCE DE LAS DECISIONES.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const VALID_PASS = 'MACIAS';
+            const STORAGE_KEY = 'doxus_arrendamiento_jpalomar_unlocked';
+            const lockScreen = document.getElementById('lock-screen');
+            const lockForm = document.getElementById('lock-form');
+            const lockInput = document.getElementById('lock-password');
+            const lockError = document.getElementById('lock-error');
+
+            function getSessionUnlocked() {
+                try { return sessionStorage.getItem(STORAGE_KEY) === 'true'; } catch (e) { return false; }
+            }
+            function setSessionUnlocked() {
+                try { sessionStorage.setItem(STORAGE_KEY, 'true'); } catch (e) {}
+            }
+            function unlockReport() {
+                lockScreen.classList.add('unlocked');
+                setSessionUnlocked();
+            }
+            if (getSessionUnlocked()) unlockReport();
+
+            lockForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (lockInput.value.trim().toUpperCase() === VALID_PASS) {
+                    lockError.textContent = '';
+                    unlockReport();
+                } else {
+                    lockError.textContent = 'Clave incorrecta. Verifique la contraseña proporcionada.';
+                    lockInput.focus();
+                    lockInput.select();
+                }
+            });
+            // Apartados desplegables
+            const secs = Array.from(document.querySelectorAll('.sec-acc'));
+            const toggleAll = document.getElementById('toggle-all-btn');
+            function setOpen(sec, open) {
+                sec.classList.toggle('open', open);
+                sec.querySelector('.sec-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            function refreshAll() {
+                const allOpen = secs.every(function (x) { return x.classList.contains('open'); });
+                toggleAll.textContent = allOpen ? 'Colapsar todos los apartados' : 'Expandir todos los apartados';
+            }
+            secs.forEach(function (sec) {
+                const h = sec.querySelector('.sec-toggle');
+                h.addEventListener('click', function () { setOpen(sec, !sec.classList.contains('open')); refreshAll(); });
+                h.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); }
+                });
+            });
+            toggleAll.addEventListener('click', function () {
+                const allOpen = secs.every(function (x) { return x.classList.contains('open'); });
+                secs.forEach(function (x) { setOpen(x, !allOpen); });
+                refreshAll();
+            });
+            // El menú abre el apartado al que lleva
+            document.querySelectorAll('.nav-links a[href^="#apartado-"]').forEach(function (a) {
+                a.addEventListener('click', function () {
+                    const t = document.querySelector(a.getAttribute('href'));
+                    if (t) { setOpen(t, true); refreshAll(); }
+                });
+            });
+            refreshAll();
+        })();
+    </script>
+</body>
+</html>
